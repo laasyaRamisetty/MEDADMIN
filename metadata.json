@@ -1,0 +1,6 @@
+{
+  "name": "MEDADMIN AI",
+  "description": "Intelligent Healthcare Software Products & Digital Hospital Solutions — Reimagining Healthcare. Intelligently.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

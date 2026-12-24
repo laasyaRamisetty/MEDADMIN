@@ -1,1 +1,20 @@
-MEDADMIN AI is an AI-powered healthcare administrative automation platform that streamlines hospital operations, doctor management, appointment booking, and healthcare administration using Generative AI.
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
+
+# Run and deploy your AI Studio app
+
+This contains everything you need to run your app locally.
+
+View your app in AI Studio: https://ai.studio/apps/5a07634c-f2de-4d80-b7a7-d7e05ad23874
+
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

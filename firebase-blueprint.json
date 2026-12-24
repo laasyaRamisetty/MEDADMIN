@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Authenticated user account and RBAC role profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "hospital_admin", "doctor", "receptionist", "pharmacist", "lab_tech", "billing_staff", "patient"] },
+        "hospitalId": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "preferredLang": { "type": "string", "enum": ["en", "te", "hi", "ta", "kn", "ml"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Patient": {
+      "title": "Patient Record",
+      "description": "Smart registered patient profile with unique patient ID.",
+      "type": "object",
+      "properties": {
+        "patientCode": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["Female", "Male", "Other"] },
+        "bloodGroup": { "type": "string", "maxLength": 10 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "emergencyContact": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Active", "Admitted", "Discharged", "Archived"] },
+        "hospitalId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientCode", "fullName", "gender", "phone", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled clinic or hospital appointment.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "maxLength": 128 },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "doctorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 20 },
+        "timeSlot": { "type": "string", "maxLength": 32 },
+        "visitType": { "type": "string", "enum": ["OPD", "Follow-up", "Emergency", "Teleconsult"] },
+        "status": { "type": "string", "enum": ["Scheduled", "Confirmed", "Waiting", "Completed", "Cancelled"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientName", "doctorName", "department", "date", "timeSlot", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Physician profile, department assignment, and schedule.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "specialization": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "qualification": { "type": "string", "maxLength": 120 },
+        "experienceYears": { "type": "integer" },
+        "phone": { "type": "string", "maxLength": 24 },
+        "availability": { "type": "string", "maxLength": 120 },
+        "consultationFee": { "type": "number" },
+        "status": { "type": "string", "enum": ["Available", "In Surgery", "On Leave"] },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "specialization", "department", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Invoice / Bill",
+      "description": "Patient billing record with itemized totals and payment status.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 80 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Partial", "Paid", "Refunded"] },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "patientName", "total", "paidAmount", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Medicine": {
+      "title": "Medicine Inventory",
+      "description": "Pharmacy stock, batch, expiry, and reorder tracking.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "batchNumber": { "type": "string", "maxLength": 40 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "stockQty": { "type": "integer" },
+        "reorderLevel": { "type": "integer" },
+        "unitPrice": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 120 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "batchNumber", "stockQty", "reorderLevel", "unitPrice", "ownerId", "createdAt", "updatedAt"]
+    },
+    "LabOrder": {
+      "title": "Laboratory Order",
+      "description": "Diagnostic test booking, sample tracking, and report workflow.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "testName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "sampleId": { "type": "string", "maxLength": 40 },
+        "technician": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Booked", "Sample Collected", "Processing", "Report Ready", "Delivered"] },
+        "fee": { "type": "number" },
+        "resultSummary": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "patientName", "testName", "status", "fee", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Bed": {
+      "title": "Ward & Bed",
+      "description": "Hospital ward bed allocation and occupancy status.",
+      "type": "object",
+      "properties": {
+        "bedNumber": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "wardName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "bedType": { "type": "string", "enum": ["General", "ICU", "Semi-Private", "Private", "Emergency"] },
+        "status": { "type": "string", "enum": ["Available", "Occupied", "Maintenance"] },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bedNumber", "wardName", "bedType", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Staff": {
+      "title": "Staff Member",
+      "description": "Hospital employee profile, shift, and attendance status.",
+      "type": "object",
+      "properties": {
+        "employeeCode": { "type": "string", "maxLength": 32 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "roleTitle": { "type": "string", "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 80 },
+        "shift": { "type": "string", "enum": ["Morning", "Evening", "Night"] },
+        "attendanceStatus": { "type": "string", "enum": ["Present", "Absent", "On Leave"] },
+        "phone": { "type": "string", "maxLength": 24 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "roleTitle", "department", "shift", "attendanceStatus", "ownerId", "createdAt", "updatedAt"]
+    },
+    "MedicalRecord": {
+      "title": "Medical Record",
+      "description": "Authorized digital patient record entry.",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "recordType": { "type": "string", "enum": ["Visit Note", "Prescription", "Lab Report", "Discharge Summary", "Document"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientName", "recordType", "title", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "AI Chat Session",
+      "description": "User-scoped MEDADMIN AI Assistant conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "language": { "type": "string", "enum": ["en", "te", "hi", "ta", "kn", "ml"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "language", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "AI Chat Message",
+      "description": "Individual message inside a user AI chat session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "language": { "type": "string", "enum": ["en", "te", "hi", "ta", "kn", "ml"] },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "content", "createdAt"]
+    },
+    "DemoRequest": {
+      "title": "Demo Request",
+      "description": "Submitted hospital or clinic/lab demo scheduling request.",
+      "type": "object",
+      "properties": {
+        "requestType": { "type": "string", "enum": ["hospital", "clinic_lab"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "businessType": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "locationsCount": { "type": "string", "maxLength": 20 },
+        "doctorsCount": { "type": "string", "maxLength": 20 },
+        "bedsCount": { "type": "string", "maxLength": 20 },
+        "staffCount": { "type": "string", "maxLength": 20 },
+        "currentSoftware": { "type": "string", "maxLength": 120 },
+        "requiredModules": { "type": "array", "maxLength": 15 },
+        "preferredDate": { "type": "string", "maxLength": 20 },
+        "preferredTime": { "type": "string", "maxLength": 32 },
+        "remarks": { "type": "string", "maxLength": 1000 },
+        "consentAccepted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["new", "contacted", "scheduled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestType", "fullName", "email", "phone", "organizationName", "consentAccepted", "status", "createdAt"]
+    },
+    "ContactEnquiry": {
+      "title": "Contact Enquiry",
+      "description": "Public contact form enquiry.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "organizationName": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Sales", "Technical Support", "Partnerships", "General Enquiries"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "replied", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "category", "subject", "message", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Administrative action audit entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 80 },
+        "resourceType": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "resourceType", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "Private user account profile and role." },
+    "/patients/{patientId}": { "schema": "Patient", "description": "Owner-scoped hospital patient records." },
+    "/appointments/{appointmentId}": { "schema": "Appointment", "description": "Owner-scoped scheduled appointments." },
+    "/doctors/{doctorId}": { "schema": "Doctor", "description": "Owner-scoped doctor directory and schedules." },
+    "/bills/{billId}": { "schema": "Bill", "description": "Owner-scoped billing invoices and receipts." },
+    "/medicines/{medicineId}": { "schema": "Medicine", "description": "Owner-scoped pharmacy medicine inventory." },
+    "/labOrders/{orderId}": { "schema": "LabOrder", "description": "Owner-scoped laboratory test orders." },
+    "/beds/{bedId}": { "schema": "Bed", "description": "Owner-scoped ward and bed occupancy records." },
+    "/staff/{staffId}": { "schema": "Staff", "description": "Owner-scoped staff records and attendance." },
+    "/medicalRecords/{recordId}": { "schema": "MedicalRecord", "description": "Owner-scoped electronic patient records." },
+    "/chatSessions/{sessionId}": { "schema": "ChatSession", "description": "Private user AI chat sessions." },
+    "/chatSessions/{sessionId}/messages/{messageId}": { "schema": "ChatMessage", "description": "Messages inside an AI chat session." },
+    "/demoRequests/{requestId}": { "schema": "DemoRequest", "description": "Submitted demo scheduling requests." },
+    "/contactEnquiries/{enquiryId}": { "schema": "ContactEnquiry", "description": "Submitted public contact enquiries." },
+    "/auditLogs/{logId}": { "schema": "AuditLog", "description": "Owner-scoped administrative audit logs." }
+  }
+}
