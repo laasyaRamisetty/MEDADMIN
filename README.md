@@ -1,0 +1,1 @@
+MEDADMIN AI is an AI-powered healthcare administrative automation platform that streamlines hospital operations, doctor management, appointment booking, and healthcare administration using Generative AI.
